@@ -1,0 +1,38 @@
+/* Define um fundo escuro para a página inteira e centraliza tudo */
+body {
+  background-color: #111;
+  display: grid;
+  place-content: center;
+  height: 100vh;
+  margin: 0;
+}
+
+/* --- A MÁGICA ACONTECE AQUI --- */
+
+/* 1. Criamos a forma do triângulo */
+.triangulo {
+  width: 0;
+  height: 0;
+  /* As bordas transparentes criam o formato. Mude a cor em "border-bottom" para mudar a cor do triângulo */
+  border-left: 100px solid transparent;
+  border-right: 100px solid transparent;
+  border-bottom: 150px solid #00c7ff; /* Cor do triângulo */
+}
+
+/* 2. Definimos a animação de giro */
+@keyframes girar {
+  from {
+    transform: rotate(0deg); /* Começa no ângulo 0 */
+  }
+  to {
+    transform: rotate(360deg); /* Termina no ângulo 360 (uma volta completa) */
+  }
+}
+
+/* 3. Aplicamos a animação ao nosso triângulo */
+.triangulo {
+  animation-name: girar;
+  animation-duration: 5s; /* Duração de uma volta completa (5 segundos) */
+  animation-iteration-count: infinite; /* "infinite" faz ele girar para sempre */
+  animation-timing-function: linear; /* "linear" mantém a velocidade constante */
+}
